@@ -1,0 +1,23 @@
+﻿name: Architecture & Invariant Verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Verify repository structure & Prisma schema syntax
+        run: |
+          test -f backend/prisma/schema.prisma
+          test -f backend/src/ledger/ledger.service.ts
+          test -f backend/src/webhooks/hmac.guard.ts
+          test -f frontend/src/app/page.tsx
+          npx --yes prisma@5 validate --schema=backend/prisma/schema.prisma

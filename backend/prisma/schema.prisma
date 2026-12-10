@@ -1,0 +1,55 @@
+﻿generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum EntryDirection {
+  DEBIT
+  CREDIT
+}
+
+enum ApprovalStatus {
+  PENDING_CHECKER
+  APPROVED
+  REJECTED
+}
+
+model LedgerAccount {
+  id        String        @id @default(cuid())
+  ownerId   String
+  currency  String        @default("USD")
+  balance   Decimal       @default(0) @db.Decimal(19, 4)
+  version   Int           @default(0)
+  entries   JournalLine[]
+  createdAt DateTime      @default(now())
+
+  @@unique([ownerId, currency])
+}
+
+model JournalTransaction {
+  id             String         @id @default(cuid())
+  idempotencyKey String         @unique
+  referenceCode  String         @unique
+  description    String
+  status         ApprovalStatus @default(APPROVED)
+  makerId        String
+  checkerId      String?
+  lines          JournalLine[]
+  createdAt      DateTime       @default(now())
+}
+
+model JournalLine {
+  id            String             @id @default(cuid())
+  transactionId String
+  accountId     String
+  direction     EntryDirection
+  amount        Decimal            @db.Decimal(19, 4)
+  transaction   JournalTransaction @relation(fields: [transactionId], references: [id])
+  account       LedgerAccount      @relation(fields: [accountId], references: [id])
+
+  @@index([accountId])
+}

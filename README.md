@@ -1,6 +1,6 @@
 ﻿# Double-Entry Ledger & Event-Driven FinTech Architecture
 
-[![CI](https://github.com)](https://github.com)
+[[![CI](https://github.com)](https://github.com)](https://github.com)
 
 A production-grade reference implementation demonstrating **financial-grade backend invariants** and a **strictly typed Next.js frontend**. Built with **NestJS, Prisma, PostgreSQL, Redis, and Next.js (App Router)**.
 

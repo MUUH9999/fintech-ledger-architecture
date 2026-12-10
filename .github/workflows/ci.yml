@@ -9,6 +9,8 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://user:pass@localhost:5432/ledger_ci?schema=public
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,5 +21,6 @@ jobs:
           test -f backend/prisma/schema.prisma
           test -f backend/src/ledger/ledger.service.ts
           test -f backend/src/webhooks/hmac.guard.ts
+          test -f backend/test/ledger.invariant.spec.ts
           test -f frontend/src/app/page.tsx
           npx --yes prisma@5 validate --schema=backend/prisma/schema.prisma

@@ -1,6 +1,6 @@
 ﻿# Double-Entry Ledger & Event-Driven FinTech Architecture
 
-[[![CI](https://github.com/MUUH9999/fintech-ledger-architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/MUUH9999/fintech-ledger-architecture/actions/workflows/ci.yml)](https://github.com/MUUH9999/fintech-ledger-architecture/actions/workflows/ci.yml/badge.svg)
+[[![CI](https://github.com/MUUH9999/fintech-ledger-architecture/actions/workflows/ci.yml/badge.svg)](https://github.com/MUUH9999/fintech-ledger-architecture/actions/workflows/ci.yml)](https://github.com/MUUH9999/fintech-ledger-architecture/actions/workflows/ci.yml)
 
 A production-grade reference implementation demonstrating **financial-grade backend invariants** and a **strictly typed Next.js frontend**. Built with **NestJS, Prisma, PostgreSQL, Redis, and Next.js (App Router)**.
 
